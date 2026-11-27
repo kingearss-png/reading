@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>중학생 독서모임 모집</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* Layout: 책등이 기대어 선 그림이 있는 왼쪽 정렬 히어로, 아래로 소개 / 진행 순서 / 모집 정보 / 질문 / 신청 */
+:root {
+  --bg: #f4f6ff;
+  --surface: #ffffff;
+  --fg: #1c2350;
+  --muted: #566090;
+  --accent: #ffcf33;
+  --on-accent: #1c2350;
+  --line: #d9ddf3;
+  --mint: #8fdcc8;
+  --coral: #ff8a73;
+  --font-display: "Jua", "Noto Sans KR", sans-serif;
+  --font-body: "Noto Sans KR", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141a3a; --surface: #1e2652; --fg: #eef0ff; --muted: #aab1dd; --accent: #ffd24a; --line: #343e7a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141a3a; --surface: #1e2652; --fg: #eef0ff; --muted: #aab1dd; --accent: #ffd24a; --line: #343e7a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.75;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 64px; padding-block: 48px 40px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; margin: 0; text-wrap: balance; }
+p { margin: 0; max-width: 34em; }
+
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 24px 32px; align-items: end; }
+.hero-text { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.eyebrow { align-self: flex-start; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 14px; padding: 3px 14px; border-radius: 999px; }
+h1 { font-size: clamp(40px, 9vw, 64px); line-height: 1.15; }
+.lead { font-size: 18px; color: var(--muted); }
+.shelf { width: 100%; max-width: 210px; height: auto; color: var(--fg); justify-self: end; }
+
+.btn {
+  display: inline-block; align-self: flex-start; padding: 13px 28px; border-radius: 14px; text-decoration: none;
+  font-family: var(--font-display); font-size: 19px; background: var(--accent); color: var(--on-accent);
+  border: 2px solid var(--fg); box-shadow: 4px 4px 0 var(--fg); cursor: pointer;
+}
+.btn:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--fg); }
+.btn[aria-disabled="true"] { background: var(--surface); color: var(--muted); border-style: dashed; box-shadow: none; cursor: default; transform: none; }
+.btn:focus-visible, summary:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+
+section { display: flex; flex-direction: column; gap: 22px; }
+section > h2 { font-size: 30px; }
+
+.points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.point { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.point h3 { font-size: 20px; }
+.point p { color: var(--muted); font-size: 15px; line-height: 1.65; }
+
+.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; counter-reset: step; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 16px; align-items: start; }
+.steps li::before {
+  content: counter(step); grid-row: span 2; width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; font-family: var(--font-display); font-size: 21px; background: var(--mint); color: #1c2350;
+}
+.steps b { font-weight: 700; padding-top: 6px; }
+.steps span { color: var(--muted); font-size: 15px; }
+
+.info { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 8px 22px; margin: 0; }
+.info div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: 4px 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+.info div:first-child { border-top: 0; }
+.info dt { font-weight: 700; }
+.info dd { margin: 0; color: var(--muted); }
+
+.faq { display: flex; flex-direction: column; gap: 10px; }
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 4px 18px; }
+summary { cursor: pointer; font-weight: 700; padding: 12px 0; }
+details p { color: var(--muted); padding-bottom: 14px; font-size: 15px; }
+
+.apply { background: var(--accent); color: var(--on-accent); border-radius: 22px; padding: 32px 28px; display: flex; flex-direction: column; gap: 14px; }
+.apply h2 { font-size: 30px; }
+.apply p { max-width: 30em; }
+.apply .btn { background: var(--fg); color: var(--bg); border-color: var(--fg); box-shadow: 4px 4px 0 rgba(28, 35, 80, .35); }
+.apply .btn[aria-disabled="true"] { background: transparent; color: var(--on-accent); border-color: var(--on-accent); }
+
+footer { color: var(--muted); font-size: 13px; padding-top: 20px; border-top: 1px solid var(--line); }
+
+@media (max-width: 600px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .shelf { order: -1; justify-self: start; max-width: 150px; }
+  .points { grid-template-columns: minmax(0, 1fr); }
+  .info div { grid-template-columns: minmax(0, 1fr); }
+  .wrap { gap: 48px; padding-block: 32px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn { transition: transform .12s ease, box-shadow .12s ease; }
+}
+</style>
+
+<style>body{margin:0}</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div class="hero-text">
+      <span class="eyebrow">중학생 독서모임 · 멤버 모집</span>
+      <h1>책 한 권, 이야기는 열 개</h1>
+      <p class="lead">읽은 만큼 말하고, 말한 만큼 친해지는 모임이에요. 책 읽는 게 어렵거나 느려도 괜찮아요.</p>
+      <a class="btn apply-btn" href="#apply">참가 신청하기</a>
+    </div>
+    <svg class="shelf" viewBox="0 0 220 160" role="img" aria-label="나란히 꽂힌 책과 기대어 선 책">
+      <rect x="10" y="40" width="26" height="110" rx="3" fill="#ff8a73"/>
+      <rect x="10" y="62" width="26" height="5" fill="#fff" opacity=".6"/>
+      <rect x="40" y="20" width="22" height="130" rx="3" fill="#8fdcc8"/>
+      <rect x="40" y="38" width="22" height="5" fill="#fff" opacity=".6"/>
+      <rect x="66" y="50" width="30" height="100" rx="3" fill="#ffcf33"/>
+      <rect x="66" y="74" width="30" height="5" fill="#fff" opacity=".6"/>
+      <rect x="100" y="25" width="24" height="125" rx="3" fill="#7a8cff"/>
+      <rect x="100" y="45" width="24" height="5" fill="#fff" opacity=".6"/>
+      <rect x="150" y="35" width="26" height="115" rx="3" fill="#b58cff" transform="rotate(-14 150 150)"/>
+      <rect x="0" y="150" width="220" height="5" rx="2" fill="currentColor"/>
+    </svg>
+  </header>
+
+  <section>
+    <h2>어떤 모임이에요?</h2>
+    <div class="points">
+      <div class="point"><h3>편하게 읽어요</h3><p>어려운 책보다 재미있게 읽히는 책부터 시작해요.</p></div>
+      <div class="point"><h3>자유롭게 말해요</h3><p>정답은 없어요. 느낀 그대로 말하면 돼요.</p></div>
+      <div class="point"><h3>같이 기록해요</h3><p>모임이 끝나면 한 줄 감상을 남겨요.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>이렇게 진행해요</h2>
+    <ol class="steps">
+      <li><b>이번 책 고르기</b><span>멤버들이 후보를 내고, 함께 투표해서 정해요.</span></li>
+      <li><b>각자 읽어 오기</b><span>모임 날까지 편한 속도로 읽어요. 끝까지 못 읽어도 와도 돼요.</span></li>
+      <li><b>모여서 이야기하기</b><span>기억에 남는 장면과 궁금한 점을 돌아가며 나눠요.</span></li>
+      <li><b>한 줄 기록 남기기</b><span>오늘 모임의 생각을 한 줄로 적고 마무리해요.</span></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>모집 정보</h2>
+    <dl class="info">
+      <div><dt>대상</dt><dd>중학생 (1~3학년)</dd></div>
+      <div><dt>인원</dt><dd>6~8명</dd></div>
+      <div><dt>모임 일정</dt><dd>2주에 한 번, 토요일 오후</dd></div>
+      <div><dt>장소</dt><dd>곧 안내해 드려요</dd></div>
+      <div><dt>참가비</dt><dd>없어요. 책은 각자 준비하거나 도서관에서 빌려요.</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>궁금해요</h2>
+    <div class="faq">
+      <details><summary>책을 잘 안 읽는데 괜찮아요?</summary><p>괜찮아요. 얇고 재미있는 책부터 시작하고, 속도는 각자 편한 대로 해요.</p></details>
+      <details><summary>친구랑 같이 신청해도 돼요?</summary><p>네, 같이 신청해도 돼요. 혼자 와도 금방 친해질 수 있어요.</p></details>
+      <details><summary>꼭 모임마다 나와야 해요?</summary><p>가끔 빠져도 괜찮아요. 못 오는 날은 미리 알려주세요.</p></details>
+    </div>
+  </section>
+
+  <section class="apply" id="apply">
+    <h2>같이 읽어요</h2>
+    <p>신청서는 구글폼으로 받아요. 이름, 학년, 좋아하는 책 이야기를 적어주세요.</p>
+    <a class="btn apply-btn" href="#apply">참가 신청하기</a>
+  </section>
+
+  <footer>모집 인원, 일정, 장소는 예시예요. 정해지면 바꿀 수 있어요.</footer>
+</main>
+
+<script>
+(function () {
+  // 구글폼 주소가 정해지면 아래 따옴표 안에 붙여넣으세요.
+  var FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdbW_0Y1MsEz1dXh8OaeHQ7f9bvskMAppTRD9qup3yd624tJQ/viewform?pli=1";
+  var btns = document.querySelectorAll(".apply-btn");
+  for (var i = 0; i < btns.length; i++) {
+    var b = btns[i];
+    if (FORM_URL) {
+      b.href = FORM_URL; b.target = "_blank"; b.rel = "noopener";
+    } else {
+      b.setAttribute("aria-disabled", "true");
+      b.textContent = "신청 링크 준비 중";
+      b.addEventListener("click", function (e) { e.preventDefault(); });
+    }
+  }
+})();
+</script>
+
+</body>
+</html>
